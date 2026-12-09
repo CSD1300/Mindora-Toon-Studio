@@ -1,82 +1,84 @@
 # MINDORA BEYOND — Toon Studio
 
-A voiceover-first animation production workspace for the **MINDORA BEYOND** YouTube channel, focused on psychology, human behaviour, relationships, emotional intelligence and personal growth.
+**A voiceover-first, frame-by-frame 2D stickman animation engine for MINDORA BEYOND.** It is built for psychology, human behaviour, relationships, emotional intelligence and practical personal growth videos.
 
-This repository is a customized fork of [toon-shorts](https://github.com/krishnagoswami52/toon-shorts). The inherited procedural renderer and its assets are retained as a starting point. The original renderer is **not yet compliant** with the visual direction below; the 2D rendering layer is a planned implementation stage, not a completed feature.
+The MINDORA production path now includes a native 2D renderer. It draws and animates characters and scenes on every frame; it is not a Ken Burns/slideshow workflow. The inherited Toon Shorts procedural 3D stage remains in the repository as legacy code, but MINDORA videos should be rendered through `scripts/mindora2d.py` and `scripts/render_mindora.py`.
 
-## Production workflow
+## What is genuinely animated
 
-1. **Provide both inputs:** upload the MP3 voiceover and paste/upload the matching final script. Timestamped scripts are preferred; untimestamped scripts can be aligned against the audio.
-2. **Aspect ratio question:** after receiving both inputs, ask the user to choose:
-   - **16:9** — standard YouTube landscape.
-   - **9:16** — YouTube Shorts / vertical.
-3. **Analyze voice and script:** inspect duration, speech, pauses, emotional beats, sentence boundaries and timing. Preserve the voiceover; do not rewrite or time-stretch it without permission. Flag script/audio mismatches.
-4. **Character planning:** create concise character look cards and reference prompts. Keep a consistent design across the video. Use up to two principal characters in a scene where practical; allow additional background figures when the story needs them.
-5. **Scene breakdown:** split narration into visually meaningful shots, normally around 3–10 seconds where pacing allows. For every shot provide its scene number, time range, narration segment, image prompt and animation/video prompt.
-6. **Storyboard and quality review:** preview scene composition, character continuity, readable actions, transitions and timing; revise before rendering.
-7. **Animation and audio:** synchronize character acting, expressions, gestures, camera movement, transitions and contextual sound effects to the voiceover. Add a suitable background music bed without obscuring speech.
-8. **Captions:** one line at a time, exactly 3–4 words per caption chunk where possible, with important keywords highlighted. Never stack lines or use paragraph captions.
-9. **Render and inspect:** export the selected aspect ratio, verify duration against the MP3, inspect the rendered frames and audio mix, and report any limitations honestly.
+- Stickman walk/run cycles with moving arms and legs.
+- Gesture and acting poses: talking, thinking, pointing, celebrating, comforting, withdrawing, and more.
+- Facial expressions, blinking and simple talking mouth poses.
+- Moving thought bubbles, visual metaphors and props.
+- Ambient animated backgrounds, camera push/pan, and scene fades.
+- One-line captions in 3–4 word chunks, with highlighted words.
+- MP3 voiceover and optional background music mixed into the final MP4.
 
-The target production duration is **up to 10–12 minutes**. Do not impose the original 1–3 minute limit. Actual render feasibility depends on the host environment, dependencies and performance; verify it rather than promising a render before running it.
+The renderer uses deterministic 2D vector drawings. It does not rely on still-image generation, and camera movement is not used as a substitute for character animation.
 
-## Mandatory visual style — Vibrant 2D Stickman Illustration
+## Windows quick start
 
-Use simple, classic 2D stick-figure characters:
-- White circular heads.
-- Thin, straight black stick arms and legs.
-- Simple white torsos.
-- Bold black outlines.
-- Minimal facial features with expressive, readable emotions.
-- Clear poses and gestures that communicate the narration.
+1. Install Python 3.10+ from [python.org](https://www.python.org/downloads/windows/) and enable **Add Python to PATH**.
+2. Extract this repository to a writable Windows folder.
+3. Run `setup_windows.bat` once. It creates a virtual environment and installs dependencies.
+4. Copy your MP3 voiceover into the repository, for example `media/voiceover.mp3`.
+5. Copy `examples/mindora-demo.json` to `mindora-project.json`. Edit the scenes and set the `voiceover` field to your MP3 path. Set `aspect_ratio` to `16:9` or `9:16`.
+6. Run:
 
-Use colorful, hand-drawn **2D** cartoon backgrounds with vibrant flat colors, clean outlines and subtle cel shading. Keep character proportions, line weight, face style and distinguishing accessories consistent throughout each video.
+```bat
+render_mindora.bat mindora-project.json
+```
 
-### Strict exclusions
+The renderer exports an MP4 and a scene preview contact sheet. For a preview without MP4 rendering:
 
-- No 3D, 2.5D or CGI.
-- No realistic human anatomy or human-like mascot characters.
-- No thick, rounded or bulky arms, legs or bodies.
-- No detailed fingers.
-- No soft 3D-like character rendering.
-- No text, subtitles, captions, letters, numbers, logos or watermarks inside generated scene images.
+```bat
+render_mindora.bat mindora-project.json --preview-only
+```
 
-The visual storytelling must communicate the narration through images alone. Captions, when enabled, are a separate video-compositing layer and must not be baked into scene artwork.
+The Python package `imageio-ffmpeg` supplies the FFmpeg binary; a separate FFmpeg installation is normally not required.
 
-## Channel content direction
+## Gemini Skill workflow
 
-The engine is dedicated to MINDORA BEYOND:
-- Psychology and human behaviour.
-- Relationship dynamics, communication, trust and boundaries.
-- Emotional intelligence and self-awareness.
-- Mindset, habits, resilience and practical personal growth.
+Upload `SKILL.md` with its `references/` files as a Gemini Skill. When you provide an MP3 and its matching final script, Gemini asks only for the aspect ratio if it is not already specified. It then prepares a complete `mindora-project.json` with timed scenes, consistent character descriptions, actions, expressions, props, camera cues and caption text.
 
-Use visual metaphors for abstract concepts (for example, mental overload, emotional distance, trust, fear or cognitive conflict) while keeping scenes understandable and grounded. Avoid sensationalizing mental-health topics or presenting unsupported psychological claims as facts.
+**Important:** a Gemini Skill provides instructions and structured project data; it does not execute Python on your Windows PC. Save Gemini's project JSON in the repository, place the MP3 at the configured path, and run `render_mindora.bat` to create the actual animated video.
 
-## Output and production standards
-
-- Aspect ratios: 16:9 and 9:16.
-- Target duration: up to 10–12 minutes.
-- Voiceover: user-supplied MP3 paired with the final matching script.
-- Captions: single line, 3–4 words per chunk, highlighted keywords, synchronized to speech.
-- Deliverable: finished MP4 plus storyboard/quality-control preview where the environment supports it.
-- Do not add SEO title, description, tags or a publishing package to this engine; these are outside the agreed scope.
-
-## Repository map
+## Project structure
 
 | Path | Purpose |
 |---|---|
-| `SKILL.md` | Assistant production workflow and operating rules |
-| `references/mindora-visual-style.md` | Mandatory channel visual specification |
-| `references/mindora-production-workflow.md` | Detailed voiceover-first workflow |
-| `scripts/toonkit/` | Inherited procedural animation/rendering engine (requires 2D style adaptation) |
-| `assets/` | Inherited fonts and sound-effect data |
-| `examples/` | Inherited demonstrations; not yet validated against the MINDORA style |
+| `SKILL.md` | Gemini workflow and renderer handoff instructions |
+| `references/mindora-visual-style.md` | Mandatory MINDORA visual identity |
+| `references/mindora-production-workflow.md` | Voiceover-first production stages |
+| `references/mindora-renderer-windows.md` | Windows setup, JSON schema and renderer reference |
+| `scripts/mindora2d.py` | New frame-by-frame 2D stickman renderer |
+| `scripts/render_mindora.py` | Renderer command-line entry point |
+| `setup_windows.bat` | One-time Python environment setup |
+| `render_mindora.bat` | Windows video render command |
+| `examples/mindora-demo.json` | Short sample project, without audio assets |
+| `tests/test_mindora2d.py` | Basic renderer and caption tests |
+| `scripts/toonkit/` (other modules) | Retained upstream ToonKit implementation (legacy path) |
+| `assets/`, `licenses/` | Retained upstream resources and licence notices |
 
-## Implementation status
+## Project format
 
-This commit updates the project identity, workflow specification and visual requirements. It does **not** yet replace the inherited cel-shaded world renderer with a true 2D stickman renderer, nor does it verify MP3 alignment or 10–12-minute rendering on a target machine. Those are subsequent engineering tasks.
+A project JSON contains `aspect_ratio`, `width`, `height`, `fps`, `voiceover`, optional `music`, `music_volume`, `captions`, `output`, and a `scenes` array. Every scene defines its duration, background, narration/caption, characters, props, optional camera movement and optional highlight words. See `references/mindora-renderer-windows.md` for the complete example and supported values.
+
+The renderer reads the MP3 duration and fits the scene timeline to cover the narration. It keeps the original voiceover as the main audio stream. It does not currently perform automatic speech recognition or phoneme-level lip-sync; the Skill must supply appropriate scene timing, and talking animation uses simple mouth poses.
+
+## Production standards
+
+- Aspect ratios: 16:9 landscape and 9:16 vertical.
+- Target duration: up to 10–12 minutes, subject to resolution and PC performance testing.
+- Mandatory visual style: white circular heads, simple white torsos, thin straight black limbs, bold outlines, minimal expressive faces and colorful flat 2D backgrounds.
+- Captions: separate compositing layer, one line at a time, 3–4 words per chunk, with highlighted keywords.
+- Preserve the complete user-supplied narration. Do not rewrite or time-stretch it without permission.
+- No SEO metadata, thumbnails or publishing packages unless separately requested.
+
+## Validation status
+
+A 9-second sample was rendered and inspected at 1280×720, 24 fps as an H.264 MP4. The two included unit tests pass. Full 10–12-minute 1080p rendering performance has **not** yet been measured on the user's Windows PC. Begin with a lower-resolution preview and validate timing, quality and speed before a full-length export.
 
 ## Attribution and licensing
 
-This is a fork. Preserve the upstream notices and third-party asset licences in `LICENSE.txt`, `licenses/` and `references/credits.md`. Do not remove original attribution or imply that inherited code/assets were authored from scratch for MINDORA BEYOND.
+This project is based on the TechCM Creative Toon Shorts repository. Existing upstream notices, original code, bundled assets and third-party licences remain in `LICENSE.txt`, `licenses/` and `references/credits.md`. Do not remove or misrepresent those attributions.

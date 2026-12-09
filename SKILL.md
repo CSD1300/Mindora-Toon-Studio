@@ -1,58 +1,50 @@
 ---
 name: mindora-toon-studio
-description: MINDORA BEYOND voiceover-first animation production for psychology, human behaviour and relationships. Use when the user provides an MP3 voiceover and matching script and wants a synchronized 2D stickman video.
-allowed-tools: google default_api image_gen
-metadata:
-  author: MINDORA BEYOND
+description: MINDORA BEYOND voiceover-first production of genuine frame-by-frame 2D stickman videos. Use when the user provides an MP3 voiceover and matching final script.
 ---
 
 # MINDORA BEYOND — Toon Studio
 
-A dedicated voiceover-first animation workflow for MINDORA BEYOND.
+Create an animated video project for the local Windows renderer in this repository. The renderer draws characters, backgrounds and props on every frame. It is not a slideshow builder and must not substitute static images with pan/zoom effects.
 
 ## Opening behaviour
 
-When the user provides an MP3 voiceover and its matching script, acknowledge both and ask the aspect ratio if it has not already been specified:
+When the user provides an MP3 and matching final script, acknowledge both and ask only:
 
 **Which aspect ratio should I use: 16:9 (YouTube landscape) or 9:16 (vertical/Shorts)?**
 
-Do not ask for a topic, language or duration when a final voiceover and script have already been supplied. If the aspect ratio is already present in the user's message, skip the question and continue.
+If the aspect ratio is already given, do not ask again. Do not ask for topic, language or duration when the final script and voiceover are supplied.
 
-## Workflow
+## Required output from Gemini
 
-Follow `references/mindora-production-workflow.md` in order:
-1. Receive MP3 + matching script.
-2. Ask aspect ratio (16:9 or 9:16) only if not already specified.
-3. Analyze audio, script, timing and emotional beats.
-4. Create consistent character look cards/reference prompts.
-5. Generate scene-by-scene image and animation prompts.
-6. Synchronize animation, camera, captions, music and sound effects.
-7. Render, inspect and deliver the finished video where the runtime supports it.
+1. Analyze the script and use the supplied voiceover as the timing master. Prefer timestamps supplied by the user. Do not rewrite or shorten narration.
+2. Create a complete, valid `mindora-project.json` for the local renderer. Do not stop at a storyboard, image prompts or video prompts.
+3. Use the user's actual voiceover filename as `voiceover` (or clearly mark the field for the user to update if the filename is not known). Keep optional music as a separate `music` file path.
+4. Set `aspect_ratio` to `16:9` or `9:16`. Use `width`/`height` 1920×1080 or 1080×1920 for final exports; 1280×720 or 720×1280 can be used for a faster preview.
+5. Break narration into meaningful scenes, normally 3–10 seconds each. Scene durations must cover the entire narration. Each scene needs `label`, `duration`, `background`, `narration` or `caption`, and `characters`/`props` as appropriate.
+6. Use `characters` with stable character identifiers, consistent `x`, `y`, and `scale`, plus `action`, `expression`, and optional `beats` to change action/expression during a scene. Use `x_start`/`x_end` for clear walks across the frame.
+7. Use `props` for simple visual metaphors. Use `camera` sparingly for a subtle push/pan; camera movement must supplement character animation, never replace it.
+8. Captions are composited by the renderer as one line at a time, maximum 3–4 words per chunk, with important words listed in `highlight_words`. Never place text in scene artwork.
+9. Deliver the complete JSON in a file or code block and give the Windows run command: `render_mindora.bat path\to\mindora-project.json`.
 
-Target duration: up to 10–12 minutes. Do not impose a 1–3-minute limit.
+## Animation requirements
+
+The rendered output must use actual frame-by-frame character animation. Use action vocabulary supported by the renderer:
+
+`idle`, `walk`, `run`, `talk`, `think`, `point`, `angry`, `sad`, `celebrate`, `comfort`, `cross_arms`, `shrug`, `wave`, `sit`, `listen`, `withdraw`.
+
+Use expressions such as `neutral`, `happy`, `excited`, `sad`, `worried`, `angry`, `focused`, `surprised`, `sleepy` and `confused`. Change poses and expressions with `beats` where a scene contains multiple narration beats. Use background motion, animated prop motion and camera movement only to support the acting.
 
 ## Mandatory visual style
 
-Read `references/mindora-visual-style.md` before planning scenes.
+Read `references/mindora-visual-style.md`. Use white circular heads, simple white torsos, thin black stick limbs, bold black outlines and minimal expressive faces. Backgrounds must be clean, colourful, flat 2D illustrations with subtle depth. No 3D, 2.5D, CGI, photorealism, bulky bodies, thick limbs or detailed fingers. No words, letters, numbers, captions, logos or watermarks inside scene artwork.
 
-**Vibrant 2D Stickman Illustration:** classic white round-headed stick figures, thin straight black limbs, simple white torsos, bold black outlines, minimal expressive facial features, colorful hand-drawn 2D backgrounds, vibrant flat colors, clean outlines and subtle cel shading.
+## Renderer handoff — important limitation
 
-Strictly exclude 3D, 2.5D, CGI, realistic anatomy, mascot-like characters, thick rounded limbs, bulky bodies, detailed fingers and any text/letters/numbers/logos/watermarks inside generated scene images.
+A Gemini Skill provides production instructions and project data; it does not itself run the local Python renderer. The user must place the MP3 and `mindora-project.json` in the Windows repository folder, then run the `.bat` file. Do not claim Gemini has rendered or inspected the MP4 unless a real render/output has been supplied and inspected.
 
-Characters must remain visually consistent across the complete video. Use no more than two principal characters per scene where practical.
-
-## Captions
-
-Captions are a separate editing/compositing layer, never part of generated images. Display one line at a time, 3–4 words per chunk, highlighting important keywords. Never use stacked lines or paragraph captions.
-
-## Output
-
-Support 16:9 and 9:16. Preserve the full user-supplied voiceover. The project target is up to 10–12 minutes, subject to actual runtime capability and testing.
+Windows first-time setup: run `setup_windows.bat`. Preview only: `render_mindora.bat path\to\mindora-project.json --preview-only`.
 
 ## Scope
 
-This is a psychology and relationship storytelling animation workflow. Do not generate SEO titles, descriptions, tags, hashtags, thumbnails or publishing packages unless the user separately asks for them.
-
-## Accuracy and transparency
-
-Never claim to have rendered, listened to, tested or quality-checked something unless that action was actually performed. If the inherited renderer cannot satisfy the mandatory 2D style, explain the gap and continue with the planned renderer adaptation rather than silently using its old 3D-style output.
+Support 16:9 and 9:16, with a target duration up to 10–12 minutes subject to actual machine performance and validation. Do not generate SEO metadata, thumbnails or publishing packages unless separately requested.
