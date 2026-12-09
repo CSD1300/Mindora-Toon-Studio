@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "title": "MINDORA BEYOND - 2D Animation Demo",
+  "aspect_ratio": "16:9",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voiceover": null,
+  "music": null,
+  "music_volume": 0.14,
+  "captions": true,
+  "output": "../render/mindora-demo.mp4",
+  "scenes": [
+    {
+      "label": "Restless overthinking",
+      "duration": 4.5,
+      "background": "home",
+      "narration": "Overthinking makes you imagine problems that have not happened.",
+      "characters": [
+        {
+          "name": "Main character",
+          "x": 0.47,
+          "y": 0.79,
+          "scale": 1.0,
+          "action": "walk",
+          "expression": "worried",
+          "beats": [
+            {"at": 0.0, "action": "walk", "expression": "worried"},
+            {"at": 2.4, "action": "think", "expression": "worried"}
+          ]
+        }
+      ],
+      "props": [
+        {"type": "stress_cloud", "x": 0.72, "y": 0.31, "scale": 1.1, "motion": "float"},
+        {"type": "thought_bubble", "x": 0.72, "y": 0.22, "scale": 0.82, "motion": "float"}
+      ],
+      "camera": {"zoom_start": 1.0, "zoom_end": 1.045, "pan_x": 0.0},
+      "highlight_words": ["Overthinking", "imagine", "problems"]
+    },
+    {
+      "label": "Pause and notice the thought",
+      "duration": 4.5,
+      "background": "park",
+      "narration": "A thought is not a prediction, and a fear is not a fact.",
+      "characters": [
+        {
+          "name": "Main character",
+          "x": 0.50,
+          "y": 0.79,
+          "scale": 1.0,
+          "action": "talk",
+          "expression": "focused",
+          "beats": [
+            {"at": 0.0, "action": "think", "expression": "focused"},
+            {"at": 2.0, "action": "point", "expression": "confident"}
+          ]
+        }
+      ],
+      "props": [
+        {"type": "lightbulb", "x": 0.69, "y": 0.30, "scale": 0.9}
+      ],
+      "camera": {"zoom_start": 1.04, "zoom_end": 1.0, "pan_x": -0.02},
+      "highlight_words": ["thought", "prediction", "fear", "fact"]
+    }
+  ]
+}
